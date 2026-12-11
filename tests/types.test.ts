@@ -28,6 +28,7 @@ describe('type-level contracts', () => {
     cg.on('new_order', (event) => {
       expectTypeOf(event.type).toEqualTypeOf<'new_order'>();
       expectTypeOf(event.payload).toEqualTypeOf<OrderPayload>();
+      expectTypeOf(event.payload.accepts_email_marketing).toEqualTypeOf<boolean | undefined>();
     });
 
     cg.on('refund_issued', (event) => {

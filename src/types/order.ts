@@ -154,6 +154,8 @@ export interface OrderPayload {
   coupon_code: string | null;
   customer_email: string | null;
   customer_name: string | null;
+  /** The checkout choice recorded for this order, when available. */
+  accepts_email_marketing?: boolean;
   /** `[]` when the order has no shipment; tracking fields are null once fulfillments exist. */
   shipment: ShipmentOrEmpty;
   fulfillments: OrderFulfillment[];
